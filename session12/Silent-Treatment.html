@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let seeds = [
+            {
+                id: 1,
+                tenHatGiong: "Lúa",
+                giaNhap: 15000,
+                loaiCay: "Hàng năm",
+                thoiVuTrong: "Xuân",
+                giaBanKg: 20000,
+                soLuongKho: 100,
+                nhaCungCap: "Công ty Giống cây trồng Việt Nam"
+            },
+            {
+                id: 2,
+                tenHatGiong: "Ngô",
+                giaNhap: 12000,
+                loaiCay: "Hàng năm",
+                thoiVuTrong: "Hạ",
+                giaBanKg: 18000,
+                soLuongKho: 80,
+                nhaCungCap: "Nông sản Hòa Bình"
+            },
+            {
+                id: 3,
+                tenHatGiong: "Cà phê",
+                giaNhap: 50000,
+                loaiCay: "Lưu niên",
+                thoiVuTrong: "Thu",
+                giaBanKg: 70000,
+                soLuongKho: 50,
+                nhaCungCap: "Công ty Xuất nhập khẩu Tây Nguyên"
+            }
+        ];
+
+
+        function addSeed() {
+            let id = +prompt("Nhập id cho hạt giống muốn thêm:");
+            let tenHatGiong = prompt("Nhập tên cho hạt giống muốn thêm:");
+            let giaNhap = +prompt("Nhập giá nhập cho hạt giống muốn thêm:");
+            let loaiCay = prompt("Nhập loại cây cho hạt giống muốn thêm:");
+            let thoiVuTrong = prompt("Nhập vụ trồng cho hạt giống muốn thêm:");
+            let giaBanKg = +prompt("Nhập giá bán cho hạt giống muốn thêm:");
+            let soLuongKho = +prompt("Nhập số lượng trong kho cho hạt giống muốn thêm:");
+            let nhaCungCap = prompt("Nhập nhà cung cấp cho hạt giống muốn thêm:")
+
+            let newSeed = {
+                id: id,
+                tenHatGiong: tenHatGiong,
+                giaNhap: giaNhap,
+                loaiCay: loaiCay,
+                thoiVuTrong: thoiVuTrong,
+                giaBanKg: giaBanKg,
+                soLuongKho: soLuongKho,
+                nhaCungCap: nhaCungCap,
+            };
+
+            seeds.push(newSeed);
+            console.table(seeds);
+        };
+
+        function showSortSeeds() {
+            let result = seeds.sort((a, b) => a.giaBanKg - b.giaBanKg).map(seed =>
+                    `ID: ${seed.id} | Tên: ${seed.tenHatGiong} | Giá nhập: ${seed.giaNhap} | Loại cây: ${seed.loaiCay} | Thời vụ: ${seed.thoiVuTrong} | Giá bán: ${seed.giaBanKg} | Số lượng: ${seed.soLuongKho} | Nhà cung cấp: ${seed.nhaCungCap}`
+                ).join("\n\n");
+            console.log(result);
+        };
+
+        function higherSearchFilter() {
+            let choice;
+            do {
+                choice = +prompt(`
++---------Menu---------+
+1. Tìm theo tên
+2. Tìm theo mùa vụ
+3. Tìm theo khoảng giá nhập
+4. Tìm theo khoảng giá bán
+0. Thoát
+                `)
+                switch (choice) {
+                    case 1:
+                        let tenMuonTim = prompt("Nhập để tìm kiếm theo tên:");
+                        let result = seeds.filter(seed => seed.tenHatGiong.includes(tenMuonTim));
+                        console.table(result);
+                        break;
+                    case 2:
+                        let muaVuMuonTim = prompt("Nhập để tìm kiếm theo mùa vụ:");
+                        let result1 = seeds.filter(seed => seed.thoiVuTrong.includes(muaVuMuonTim));
+                        console.table(result1);
+                        break;
+                    case 3:
+                        let minGiaNhap = +prompt("Nhập giá Min:");
+                        let maxGiaNhap = +prompt("Nhập giá Max:");
+                        let result2 = seeds.filter(seed => seed.giaNhap >= minGiaNhap && seed.giaNhap <= maxGiaNhap);
+                        console.table(result2);
+                        break;
+                    case 4:
+                        let minGiaBan = +prompt("Nhập giá Min:");
+                        let maxGiaBan = +prompt("Nhập giá Max:");
+                        let result3 = seeds.filter(seed => seed.giaBanKg >= minGiaBan && seed.giaBanKg <= maxGiaBan);
+                        console.table(result3);
+                    default:
+                        break;
+                }
+            } while (choice !== 0);
+        };
+
+        function updateSupplier() {
+            let nhaCungCapCu = prompt("Nhập tên nhà cung cấp muốn sửa:");
+            let index = seeds.findIndex(seed => seed.nhaCungCap === nhaCungCapCu);
+            if (index === -1) {
+                console.log("Không tìm thấy nhà cung cấp");
+            } else {
+                let nhaCungCapMoi = prompt("Nhập tên nhà cung cấp mới:");
+                seeds[index] = {
+                    ...seeds[index],
+                    nhaCungCap: nhaCungCapMoi
+                }
+                console.table(seeds);
+            }
+
+        }
+
+        function updateAndDelete() {
+            let choice;
+            do {
+                choice = +prompt(`
++---------Menu---------+/;\-
+1. Cập nhật thông tin hạt giống
+2. Xóa hạt giống
+0. Quay lại
+        `);
+                switch (choice) {
+                    case 1:
+                        let tenCapNhat = prompt("Nhập tên hạt giống muốn cập nhật:");
+                        let indexName = seeds.findIndex(seed => seed.tenHatGiong === tenCapNhat);
+                        if (indexName === -1) {
+                            console.log("Không tìm thấy hạt giống!");
+                        } else {
+                            let giaBanKg = +prompt(`Nhập giá bán mới:`);
+                            let loaiCay = prompt(`Nhập loại cây mới:`);
+                            let thoiVuTrong = prompt(`Nhập mùa vụ mới:`);
+                            let soLuongKho = +prompt(`Nhập số lượng mới:`);
+                            seeds[indexName] = {
+                                ...seeds[indexName],
+                                giaBanKg: giaBanKg,
+                                loaiCay: loaiCay,
+                                thoiVuTrong: thoiVuTrong,
+                                soLuongKho: soLuongKho
+                            }
+                            console.table(seeds);
+                        }
+                        break;
+                    case 2:
+                        let tenXoa = prompt("Nhập tên hạt giống muốn xóa:");
+                        let indexXoa = seeds.findIndex(seed => seed.tenHatGiong === tenXoa);
+                        if (indexXoa === -1) {
+                            console.log("Không tìm thấy hạt giống!");
+                        } else {
+                            let xacNhan = confirm(`Bạn có chắc muốn xóa "${tenXoa}" không?`);
+                            if (xacNhan) {
+                                seeds.splice(indexXoa, 1);
+                                console.log(`Đã xóa hạt giống "${tenXoa}" thành công!`);
+                                console.table(seeds);
+                            } else {
+                                console.log("Hủy xóa.");
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            } while (choice !== 0);
+        }
+
+        function sellSeed() {
+            let tenBan = prompt("Nhập tên hạt giống muốn bán:");
+            let index = seeds.findIndex(seed => seed.tenHatGiong === tenBan);
+            if (index === -1) {
+                console.log("Không tìm thấy hạt giống!");
+            } else {
+                let soLuongBan = +prompt(`Nhập số lượng muốn bán (tồn kho: ${seeds[index].soLuongKho} kg):`);
+                if (soLuongBan > seeds[index].soLuongKho) {
+                    console.log(`Số lượng bán (${soLuongBan} kg) vượt quá tồn kho (${seeds[index].soLuongKho} kg)!`);
+                } else {
+                    let thanhTien = soLuongBan * seeds[index].giaBanKg;
+                    seeds[index].soLuongKho -= soLuongBan;
+                    console.log(`
+========== HÓA ĐƠN ==========
+Tên hạt giống : ${seeds[index].tenHatGiong}
+Số lượng bán  : ${soLuongBan} kg
+Đơn giá       : ${seeds[index].giaBanKg.toLocaleString('vi-VN')} đ/kg
+Thành tiền    : ${thanhTien.toLocaleString('vi-VN')} đ
+Tồn kho còn  : ${seeds[index].soLuongKho} kg
+==============================
+    `);
+                }
+            }
+        }
+
+        function financialReport() {
+            console.log("========== BÁO CÁO TÀI CHÍNH ==========");
+            let tongLoiNhuan = 0;
+            seeds.forEach(seed => {
+                let loiNhuan = (seed.giaBanKg - seed.giaNhap) * seed.soLuongKho;
+                tongLoiNhuan += loiNhuan;
+                console.log(`${seed.tenHatGiong}: Lợi nhuận dự kiến = ${loiNhuan.toLocaleString('vi-VN')} đ`);
+            });
+            console.log(`----------------------------------------`);
+            console.log(`Tổng lợi nhuận dự kiến: ${tongLoiNhuan.toLocaleString('vi-VN')} đ`);
+            console.log(`========================================`);
+        }
+
+        function warehouseWarning() {
+            console.log("========== CẢNH BÁO TỒN KHO ==========");
+            let lowStock = seeds.filter(seed => seed.soLuongKho < 5);
+            if (lowStock.length === 0) {
+                console.log("Tất cả hạt giống đều đủ hàng.");
+            } else {
+                lowStock.forEach(seed => {
+                    console.log(`Hạt ${seed.tenHatGiong} cần nhập thêm (còn ${seed.soLuongKho} kg)`);
+                });
+            }
+            console.log(`=======================================`);
+        }
+
+        function classifyBySeason() {
+            const seasons = ["Xuân", "Hạ", "Thu", "Đông"];
+            console.log("========== PHÂN LOẠI THEO MÙA ==========");
+            seasons.forEach(season => {
+                let seedsInSeason = seeds.filter(seed => seed.thoiVuTrong === season);
+                let names = seedsInSeason.length > 0
+                    ? seedsInSeason.map(s => s.tenHatGiong).join(", ")
+                    : "Không có";
+                console.log(`${season}: ${names}`);
+            });
+            console.log(`=========================================`);
+        }
+
+
+        let choice;
+        do {
+            choice = +prompt(`
++---------Menu---------+
+1. Thêm hạt giống
+2. Hiển thị & Sắp xếp
+3. Tìm kiếm nâng cao
+4. Cập nhật nhà cung cấp
+5. Cập nhật & Xóa
+6. Nghiệp vụ xuất kho (Bán hàng)
+7. Báo cáo tài chính (Lợi nhuận)
+8. Thống kê cảnh báo kho
+9. Phân loại theo Mùa
+0. Thoát
+            `)
+            switch (choice) {
+                case 1:
+                    addSeed()
+                    break;
+                case 2:
+                    showSortSeeds()
+                    break;
+                case 3:
+                    higherSearchFilter()
+                    break;
+                case 4:
+                    updateSupplier()
+                    break;
+                case 5:
+                    updateAndDelete();
+                    break;
+                case 6:
+                    sellSeed();
+                    break;
+                case 7:
+                    financialReport();
+                    break;
+                case 8:
+                    warehouseWarning();
+                    break;
+                case 9:
+                    classifyBySeason();
+                    break;
+                default:
+                    break;
+            }
+        } while (choice !== 0);
+    </script>
+</body>
+
+</html>
